@@ -11,6 +11,8 @@ the old Python script used: `credentials.json` + a saved token).
 
 Step-by-step guide for users (setup, every setting, the TopSpin button, problems): `NMR Downloader guide.md` in the vault root.
 
+![How NMR Downloader works: (1) the NMR service e-mails the spectra as a .zip, (2) the plugin reads the unread mails from that address in your Gmail, (3) one click in Obsidian with your own Google sign-in, (4) the archives are unpacked by spectrometer frequency, (5, 6) the new spectra open in MestReNova or Bruker TopSpin, (7) the mails are marked as read once their archives are unpacked](docs/how-it-works.png)
+
 ## Network, account, files and programs
 - **Account:** a Google account with Gmail, and your own Google Cloud project with an OAuth client (`credentials.json`, step A below; free). There is no service of the plugin's author in between, and nothing is paid.
 - **Network:** only Google is contacted, and only when you sign in, press **Test** or run a download: `accounts.google.com` (sign-in, in your browser), `oauth2.googleapis.com` (the sign-in token) and `gmail.googleapis.com` (the Gmail API: list and read the mails of the sender, download the archives, mark mails as read). The permission asked for is `gmail.modify` (read mails and change their read status); the plugin sends no mail and deletes nothing. Sign-in uses a temporary page on 127.0.0.1 for 3 minutes at most. **Sign out** revokes the access at Google.
